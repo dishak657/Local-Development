@@ -9,7 +9,7 @@ export default function App() {
       <Toaster position="top-right" />
 
       <h1>Axios Instance Demo</h1>
-      <h3>User List</h3>
+      <h3>User Listt</h3>
 
       {isLoading ? (
         // <p>Loading users...</p>
@@ -35,5 +35,6 @@ export default function App() {
         </ul>
       )}
     </div>
+    
   );
 }
