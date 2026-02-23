@@ -1,11 +1,11 @@
 import axios from "axios";
 
-const axiosInstance = axios.create({
-  baseURL: "https://jsonplaceholder.typicode.com", // <-- comma added
-  timeout: 5000,
-  headers: {
-    "Content-Type": "application/json",
-  },
+const api = axios.create({
+    baseURL: "https://jsonplaceholder.typicode.com",
+    headers:{
+        "Content-Type": "application/json",
+    },
+
 });
 
-export default axiosInstance;
+export default api;

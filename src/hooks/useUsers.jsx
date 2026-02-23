@@ -1,23 +1,24 @@
 import { useEffect, useState } from "react";
-import axiosInstance from "../api/axios";
+import api from '../api/axios'
+import { showError, showSuccess, showInfo } from "../utils/toast";
 
 export default function useUsers() {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function fetchUsers() {
       setIsLoading(true);
-      setError(null);
-
       try {
-        const response = await axiosInstance.get("/users");
+        showInfo("Fetching users...");
+
+        const response = await api.get("/users");
         setUsers(response.data);
-        console.log("Users loaded successfully!");
-      } catch (err) {
-        setError("Failed to load users");
-        console.error(err);
+
+        showSuccess("Users loaded successfully!");
+      } catch (error) {
+        showError("Failed to fetch users");
+        console.log(error);
       } finally {
         setIsLoading(false);
       }
@@ -26,5 +27,5 @@ export default function useUsers() {
     fetchUsers();
   }, []);
 
-  return { users, isLoading, error };
+  return { users, isLoading };
 }
